@@ -38,7 +38,7 @@ const en = {
     titleA: "Data products that move",
     titleEm: "business metrics,",
     titleB: "not just model scores.",
-    lead: "End-to-end work on one retail-banking case: from warehouse and dashboards, through analytics and predictive models, to services running in production and measured against the outcome they were built to change.",
+    lead: "One retail-banking case, end to end: warehouse and dashboards, analytics, predictive models, and services in production measured against the outcome they change.",
     ctaPrimary: "Explore projects",
     ctaSecondary: "See the live case",
     readout: {
@@ -63,20 +63,9 @@ const en = {
         ai: "LLM and retrieval systems with explicit evaluation, not demos.",
         mlops: "Monitoring, drift detection and retraining in production.",
       },
-      projects: "projects",
+      projects: (n: number): string => (n === 1 ? "project" : "projects"),
     },
     featured: { kicker: "Selected work", title: "Case studies" },
-    method: {
-      kicker: "Method",
-      title: "How a project is built here",
-      steps: [
-        { t: "Frame", d: "Start from a business decision and the metric that measures it." },
-        { t: "Model the data", d: "Reproducible pipelines, tested schemas, documented assumptions." },
-        { t: "Analyse & predict", d: "The simplest method that answers the question, validated honestly." },
-        { t: "Ship", d: "Versioned, containerised, deployed behind CI/CD." },
-        { t: "Measure", d: "Monitor the model and the business metric after launch." },
-      ],
-    },
     cta: {
       title: "Building something with data?",
       lead: "Open to Data / BI and ML Engineering roles and projects.",

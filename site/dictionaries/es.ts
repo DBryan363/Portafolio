@@ -40,7 +40,7 @@ const es: Dictionary = {
     titleA: "Productos de datos que mueven",
     titleEm: "métricas de negocio,",
     titleB: "no solo métricas de modelo.",
-    lead: "Trabajo end-to-end sobre un caso de banca minorista: del data warehouse y los dashboards, pasando por la analítica y los modelos predictivos, hasta servicios en producción medidos contra el resultado que debían cambiar.",
+    lead: "Un caso de banca minorista de punta a punta: data warehouse y dashboards, analítica, modelos predictivos y servicios en producción medidos contra el resultado que cambian.",
     ctaPrimary: "Explorar proyectos",
     ctaSecondary: "Ver el caso en vivo",
     readout: {
@@ -65,20 +65,9 @@ const es: Dictionary = {
         ai: "Sistemas con LLMs y recuperación de información con evaluación explícita, no demos.",
         mlops: "Monitoreo, detección de drift y reentrenamiento en producción.",
       },
-      projects: "proyectos",
+      projects: (n: number): string => (n === 1 ? "proyecto" : "proyectos"),
     },
     featured: { kicker: "Trabajo seleccionado", title: "Casos de estudio" },
-    method: {
-      kicker: "Método",
-      title: "Cómo se construye cada proyecto",
-      steps: [
-        { t: "Plantear", d: "Partir de una decisión de negocio y de la métrica que la mide." },
-        { t: "Modelar los datos", d: "Pipelines reproducibles, esquemas con tests y supuestos documentados." },
-        { t: "Analizar y predecir", d: "El método más simple que responde la pregunta, validado con rigor." },
-        { t: "Desplegar", d: "Versionado, en contenedores y desplegado con CI/CD." },
-        { t: "Medir", d: "Monitorear el modelo y la métrica de negocio después del lanzamiento." },
-      ],
-    },
     cta: {
       title: "¿Construyendo algo con datos?",
       lead: "Abierto a roles y proyectos de Data / BI e Ingeniería de ML.",

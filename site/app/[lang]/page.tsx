@@ -3,10 +3,10 @@ import { getDictionary, hasLocale, href, type Locale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { Hero } from "@/components/home/Hero";
 import { Disciplines } from "@/components/home/Disciplines";
-import { Method } from "@/components/home/Method";
 import { ContactCta } from "@/components/home/ContactCta";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { ButtonLink, Container, SectionHeader } from "@/components/ui/primitives";
+import Link from "next/link";
+import { Container, Kicker } from "@/components/ui/primitives";
 import { alternates } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -23,22 +23,21 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} />
       <Disciplines locale={lang} />
-      <section className="pb-24">
+      <section className="pt-8">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeader index="02" kicker={t.home.featured.kicker} title={t.home.featured.title} />
-            <ButtonLink href={href(lang, "/projects")} variant="ghost">
-              {t.common.viewAll}
-            </ButtonLink>
+          <div className="flex items-end justify-between gap-6">
+            <Kicker index="02">{t.home.featured.kicker}</Kicker>
+            <Link href={href(lang, "/projects")} className="link-u text-[0.88rem] text-ink-2 hover:text-ink">
+              {t.common.viewAll} →
+            </Link>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-reveal>
             {featured.map((p) => (
-              <ProjectCard key={p.slug} project={p} locale={lang} />
+              <ProjectCard key={p.slug} project={p} locale={lang} compact />
             ))}
           </div>
         </Container>
       </section>
-      <Method locale={lang} />
       <ContactCta locale={lang} />
     </>
   );

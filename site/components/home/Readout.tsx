@@ -7,7 +7,7 @@ export function Readout({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home.readout;
   const s = kpis.summary[0];
   const v = kpis.monthly_volume.map((m) => m.volume);
-  const W = 320, H = 72;
+  const W = 320, H = 44;
   const lo = Math.min(...v), hi = Math.max(...v);
   const pts = v.map((y, i) => [(i / (v.length - 1)) * W, H - 6 - ((y - lo) / (hi - lo)) * (H - 14)] as const);
   const d = "M" + pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" L");
@@ -21,7 +21,7 @@ export function Readout({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <aside aria-label={t.title} className="relative rounded-2xl border border-line bg-elev/90 p-5 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.4)] backdrop-blur">
+    <aside aria-label={t.title} className="relative rounded-2xl border border-line bg-elev/90 p-4 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.4)] backdrop-blur">
       <div className="flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-3">
         <span className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-pos animate-blink" aria-hidden />
@@ -31,20 +31,20 @@ export function Readout({ locale }: { locale: Locale }) {
           {t.source}
         </Link>
       </div>
-      <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
         {rows.map((r) => (
-          <div key={r.k} className="bg-elev px-4 py-3.5">
+          <div key={r.k} className="bg-elev px-3.5 py-2.5">
             <dt className="text-[0.75rem] text-ink-3">{r.k}</dt>
-            <dd className="tabular mt-1 font-display text-[1.9rem] leading-none tracking-tight">{r.v}</dd>
+            <dd className="tabular mt-0.5 font-display text-[1.6rem] leading-none tracking-tight">{r.v}</dd>
           </div>
         ))}
       </dl>
-      <figure className="mt-5">
+      <figure className="mt-3">
         <figcaption className="mb-2 flex justify-between font-mono text-[0.66rem] uppercase tracking-[0.1em] text-ink-3">
           <span>{t.trend}</span>
           <span className="tabular">{kpis.monthly_volume.length} pts</span>
         </figcaption>
-        <svg viewBox={`0 0 ${W} ${H}`} className="h-[72px] w-full overflow-visible text-ink" role="img" aria-label={t.trend}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-11 w-full overflow-visible text-ink" role="img" aria-label={t.trend}>
           {[0.25, 0.5, 0.75].map((f) => (
             <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="var(--line)" />
           ))}
@@ -52,7 +52,6 @@ export function Readout({ locale }: { locale: Locale }) {
           <circle cx={last[0]} cy={last[1]} r="3.5" className="fill-accent" />
         </svg>
       </figure>
-      <p className="mt-3 text-[0.75rem] text-ink-3">{t.note}</p>
     </aside>
   );
 }

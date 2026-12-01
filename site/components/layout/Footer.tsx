@@ -7,8 +7,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const nav = ["projects", "about", "insights", "contact"] as const;
   return (
-    <footer className="mt-32 border-t border-line">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-16 border-t border-line">
+      <Container className="grid gap-8 py-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl leading-tight">{site.owner.name}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-3">{t.footer.built}</p>

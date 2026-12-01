@@ -6,9 +6,8 @@ export const site = {
   url: "https://dbryan363.github.io/Portafolio",
   repo: "https://github.com/DBryan363/Portafolio",
   owner: {
-    name: "Your Name",
-    initials: "YN",
-    placeholder: true,
+    name: "Bryan Yataco",
+    initials: "BY",
   },
   links: {
     github: "https://github.com/DBryan363",
