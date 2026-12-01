@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+projects/*/data/*
+!projects/*/data/.gitkeep
+node_modules/
+.env

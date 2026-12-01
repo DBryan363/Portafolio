@@ -1,0 +1,208 @@
+{
+  "churn_by_segment": [
+    {
+      "segment": "Private",
+      "customers": 398,
+      "churn_rate_pct": 28.89
+    },
+    {
+      "segment": "Mass",
+      "customers": 3283,
+      "churn_rate_pct": 27.29
+    },
+    {
+      "segment": "Affluent",
+      "customers": 1319,
+      "churn_rate_pct": 26.31
+    }
+  ],
+  "monthly_volume": [
+    {
+      "year_month": "2024-01",
+      "transactions": 20936,
+      "volume": 2314537.0
+    },
+    {
+      "year_month": "2024-02",
+      "transactions": 19738,
+      "volume": 2163820.0
+    },
+    {
+      "year_month": "2024-03",
+      "transactions": 21247,
+      "volume": 2333358.0
+    },
+    {
+      "year_month": "2024-04",
+      "transactions": 20335,
+      "volume": 2187123.0
+    },
+    {
+      "year_month": "2024-05",
+      "transactions": 21156,
+      "volume": 2322956.0
+    },
+    {
+      "year_month": "2024-06",
+      "transactions": 20263,
+      "volume": 2210979.0
+    },
+    {
+      "year_month": "2024-07",
+      "transactions": 21118,
+      "volume": 2331988.0
+    },
+    {
+      "year_month": "2024-08",
+      "transactions": 21243,
+      "volume": 2316601.0
+    },
+    {
+      "year_month": "2024-09",
+      "transactions": 20333,
+      "volume": 2271205.0
+    },
+    {
+      "year_month": "2024-10",
+      "transactions": 21182,
+      "volume": 2304710.0
+    },
+    {
+      "year_month": "2024-11",
+      "transactions": 20527,
+      "volume": 2273386.0
+    },
+    {
+      "year_month": "2024-12",
+      "transactions": 21018,
+      "volume": 2298352.0
+    },
+    {
+      "year_month": "2025-01",
+      "transactions": 21222,
+      "volume": 2337762.0
+    },
+    {
+      "year_month": "2025-02",
+      "transactions": 19286,
+      "volume": 2127926.0
+    },
+    {
+      "year_month": "2025-03",
+      "transactions": 21264,
+      "volume": 2365015.0
+    },
+    {
+      "year_month": "2025-04",
+      "transactions": 20459,
+      "volume": 2249139.0
+    },
+    {
+      "year_month": "2025-05",
+      "transactions": 20976,
+      "volume": 2313867.0
+    },
+    {
+      "year_month": "2025-06",
+      "transactions": 20090,
+      "volume": 2187751.0
+    },
+    {
+      "year_month": "2025-07",
+      "transactions": 20890,
+      "volume": 2293831.0
+    },
+    {
+      "year_month": "2025-08",
+      "transactions": 21080,
+      "volume": 2321988.0
+    },
+    {
+      "year_month": "2025-09",
+      "transactions": 20529,
+      "volume": 2248782.0
+    },
+    {
+      "year_month": "2025-10",
+      "transactions": 21015,
+      "volume": 2330433.0
+    },
+    {
+      "year_month": "2025-11",
+      "transactions": 20303,
+      "volume": 2255593.0
+    },
+    {
+      "year_month": "2025-12",
+      "transactions": 20430,
+      "volume": 2262613.0
+    }
+  ],
+  "channel_mix": [
+    {
+      "channel": "Mobile",
+      "share_pct": 45.04
+    },
+    {
+      "channel": "Web",
+      "share_pct": 29.94
+    },
+    {
+      "channel": "ATM",
+      "share_pct": 15.03
+    },
+    {
+      "channel": "Branch",
+      "share_pct": 9.99
+    }
+  ],
+  "product_penetration": [
+    {
+      "product": "Personal Loan",
+      "customers": 2519,
+      "penetration_pct": 50.38
+    },
+    {
+      "product": "Credit Card",
+      "customers": 2508,
+      "penetration_pct": 50.16
+    },
+    {
+      "product": "Mortgage",
+      "customers": 2505,
+      "penetration_pct": 50.1
+    },
+    {
+      "product": "Checking",
+      "customers": 2475,
+      "penetration_pct": 49.5
+    },
+    {
+      "product": "Savings",
+      "customers": 2409,
+      "penetration_pct": 48.18
+    }
+  ],
+  "churn_by_product_count": [
+    {
+      "n_products": 1,
+      "customers": 1248,
+      "churn_rate_pct": 60.1
+    },
+    {
+      "n_products": 2,
+      "customers": 1302,
+      "churn_rate_pct": 33.41
+    },
+    {
+      "n_products": 3,
+      "customers": 1236,
+      "churn_rate_pct": 10.28
+    },
+    {
+      "n_products": 4,
+      "customers": 1214,
+      "churn_rate_pct": 3.79
+    }
+  ]
+}

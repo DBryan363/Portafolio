@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio · Data, BI & ML Engineering for Banking</title>
+<meta name="description" content="End-to-end banking analytics portfolio: BI, business analytics, ML, ML engineering, AI and MLOps.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Data · BI · ML Engineering</p>
+  <h1>End-to-end analytics for retail banking</h1>
+  <p class="lead">One business case, six layers: from raw data and dashboards to models running in production with monitoring. Every number below is produced by code in this repository.</p>
+  <nav><a href="#kpis">Live KPIs</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section id="kpis">
+  <h2>Live KPIs <small>from Project 01 pipeline</small></h2>
+  <div class="grid">
+    <figure><figcaption>Churn rate by segment (%)</figcaption><div id="c-seg" class="bars"></div></figure>
+    <figure><figcaption>Churn rate by number of products (%)</figcaption><div id="c-prod" class="bars"></div></figure>
+    <figure><figcaption>Transaction channel mix (%)</figcaption><div id="c-chan" class="bars"></div></figure>
+    <figure><figcaption>Monthly transaction volume</figcaption><div id="c-vol" class="spark"></div></figure>
+  </div>
+  <p class="note">Data is synthetic (no PII) with a planted churn signal, so models can be validated against a known ground truth.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+    <article class="done"><span class="tag">Shipped</span><h3>01 · Data &amp; BI</h3><p>Synthetic bank data → DuckDB star schema → SQL KPIs, with tests.</p><p class="stack">Python · DuckDB · SQL · pytest</p><a href="https://github.com/DBryan363/Portafolio/tree/main/projects/01-data-bi">Code →</a></article>
+    <article><span class="tag">Next</span><h3>02 · Business Analytics</h3><p>Cohorts, retention, A/B test design and recommendations sized in money.</p><p class="stack">SQL · Python · Statistics</p></article>
+    <article><span class="tag">Planned</span><h3>03 · Churn &amp; Credit Risk ML</h3><p>Leakage-safe validation, calibrated models, business-cost threshold.</p><p class="stack">scikit-learn · XGBoost · MLflow</p></article>
+    <article><span class="tag">Planned</span><h3>04 · ML Serving</h3><p>FastAPI inference service, Docker, CI/CD, deployed on AWS free tier.</p><p class="stack">FastAPI · Docker · GitHub Actions · AWS</p></article>
+    <article><span class="tag">Planned</span><h3>05 · AI / RAG</h3><p>RAG assistant over banking policy documents with offline evaluation.</p><p class="stack">LLMs · Embeddings · Evals</p></article>
+    <article><span class="tag">Planned</span><h3>06 · MLOps &amp; Monitoring</h3><p>Drift detection, performance tracking, scheduled retraining.</p><p class="stack">Evidently · Prefect · Grafana</p></article>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Add your short bio, location, and links here (CV, LinkedIn, GitHub, email).</p>
+</section>
+</main>
+<footer>Built with plain HTML/CSS/JS · hosted on GitHub Pages</footer>
+<script src="app.js"></script>
+</body>
+</html>
