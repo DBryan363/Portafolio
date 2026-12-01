@@ -204,5 +204,13 @@
       "customers": 1214,
       "churn_rate_pct": 3.79
     }
+  ],
+  "summary": [
+    {
+      "customers": 5000,
+      "transactions": 496640,
+      "volume": 54623714.0,
+      "churn_rate_pct": 27.2
+    }
   ]
 }

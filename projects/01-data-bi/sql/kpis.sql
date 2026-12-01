@@ -21,3 +21,9 @@ SELECT n_products, count(*) AS customers, round(100.0 * avg(churned), 2) AS chur
 FROM (SELECT c.customer_id, c.churned, count(a.account_id) AS n_products
       FROM dim_customer c JOIN dim_account a USING (customer_id) GROUP BY ALL)
 GROUP BY n_products ORDER BY n_products;
+
+-- name: summary
+SELECT (SELECT count(*) FROM dim_customer) AS customers,
+       (SELECT count(*) FROM fact_transactions) AS transactions,
+       (SELECT round(sum(amount), 0) FROM fact_transactions) AS volume,
+       (SELECT round(100.0 * avg(churned), 1) FROM dim_customer) AS churn_rate_pct;
