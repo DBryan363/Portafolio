@@ -15,9 +15,121 @@ Los datos son **sintéticos**: los genera código con una semilla fija, sin dato
 | **Indicadores** | Consultas SQL con nombre en `kpis.sql`, ejecutadas por Python y exportadas a JSON | Cada métrica se define una vez y el sitio muestra las mismas cifras |
 | **Calidad** | Tres tests con pytest: salida determinista, integridad de datos y patrón introducido presente | Los fallos se detectan antes de llegar al sitio |
 
-<Pipeline steps={["generate_data.py", "CSV crudo", "DuckDB", "esquema estrella", "kpis.sql", "kpis.json", "este sitio"]} />
-
 **Herramientas:** Python 3.12 · pandas y NumPy (generación) · DuckDB y SQL (almacén de datos) · pytest y ruff (tests y estilo) · GitHub Actions (CI y despliegue) · Next.js y MDX (este sitio).
+
+## Datos de ejemplo
+
+Filas reales del dataset generado. Las columnas resaltadas son las claves que enlazan las tablas.
+
+<DataSamples
+  tables={[
+    {
+      name: "customers",
+      role: "Clientes",
+      count: "5.000 filas",
+      columns: ["customer_id", "segment", "age", "annual_income", "region", "churned"],
+      rows: [
+        ["1", "Affluent", "68", "53.937", "Central", "1"],
+        ["2", "Mass", "38", "23.803", "North", "0"],
+        ["3", "Affluent", "45", "81.377", "West", "0"],
+      ],
+      keys: ["customer_id"],
+    },
+    {
+      name: "accounts",
+      role: "Productos contratados",
+      count: "12.416 filas",
+      columns: ["account_id", "customer_id", "product", "balance"],
+      rows: [
+        ["1", "1", "Savings", "19.666,31"],
+        ["2", "1", "Mortgage", "112,96"],
+        ["3", "2", "Savings", "1.432,24"],
+      ],
+      keys: ["account_id", "customer_id"],
+    },
+    {
+      name: "transactions",
+      role: "Movimientos de dinero",
+      count: "496.640 filas",
+      columns: ["transaction_id", "account_id", "tx_date", "amount", "category", "channel"],
+      rows: [
+        ["1", "9666", "2025-06-10", "471,29", "Utilities", "Mobile"],
+        ["2", "7144", "2025-07-30", "307,46", "Salary", "Web"],
+        ["3", "1808", "2025-09-06", "49,73", "Healthcare", "ATM"],
+      ],
+      keys: ["account_id"],
+    },
+  ]}
+  legend="Las columnas naranjas son claves. El cliente 1 tiene dos cuentas; cada cuenta tiene muchos movimientos."
+/>
+
+## Código
+
+Las dos piezas más importantes, resumidas del código real.
+
+**Generación de datos** (`generate_data.py`): la regla de churn.
+
+```python
+rng = np.random.default_rng(seed)  # semilla fija: mismos datos en cada ejecución
+
+# Señal de churn introducida: pocos productos, poca actividad y más edad hacen más probable irse
+z = -1.2 - 0.6 * (n_products - 2) - 0.015 * (activity - activity.mean()) + 0.02 * (age - 45)
+p_churn = 1 / (1 + np.exp(-z))
+customers["churned"] = (rng.random(n_customers) < p_churn).astype(int)
+```
+
+**Cálculo de un indicador** (`kpis.sql`): tasa de churn por número de productos.
+
+```sql
+-- name: churn_by_product_count
+SELECT n_products, count(*) AS customers, round(100.0 * avg(churned), 2) AS churn_rate_pct
+FROM (SELECT c.customer_id, c.churned, count(a.account_id) AS n_products
+      FROM dim_customer c JOIN dim_account a USING (customer_id) GROUP BY ALL)
+GROUP BY n_products ORDER BY n_products;
+```
+
+## Cómo funciona
+
+<FlowDiagram
+  steps={[
+    {
+      file: "generate_data.py",
+      title: "Generar los datos",
+      does: "Crea 5.000 clientes ficticios, sus productos y 496.640 transacciones, siempre con la misma semilla.",
+      out: "3 archivos CSV",
+    },
+    {
+      file: "schema.sql",
+      title: "Cargar y modelar",
+      does: "Carga los CSV en DuckDB y los organiza en un esquema estrella.",
+      out: "esquema estrella en DuckDB",
+    },
+    {
+      file: "kpis.sql",
+      title: "Calcular indicadores",
+      does: "Seis consultas SQL con nombre: churn, volumen, canales y penetración de productos.",
+      out: "6 tablas de KPIs",
+    },
+    {
+      file: "build_warehouse.py",
+      title: "Exportar",
+      does: "Escribe los indicadores en un archivo JSON que lee el sitio web.",
+      out: "kpis.json",
+    },
+    {
+      file: "test_pipeline.py",
+      title: "Probar",
+      does: "Comprueba el determinismo, la integridad de datos y el patrón introducido en cada push.",
+      out: "3 tests en CI",
+    },
+    {
+      file: "site/",
+      title: "Publicar",
+      does: "El sitio lee el JSON al compilar y lo publica en GitHub Pages.",
+      out: "esta página",
+    },
+  ]}
+/>
 
 ## Explora
 

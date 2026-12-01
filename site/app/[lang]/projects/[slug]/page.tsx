@@ -108,9 +108,9 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/projects/
         ) : null}
 
         {/* ── Body ── */}
-        <div className="mt-6 grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-6 grid grid-cols-1 gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
           <div className="hidden lg:block">{toc.length > 0 && <Toc items={toc} title={t.caseStudy.contents} />}</div>
-          <div className="prose-case max-w-[44rem]">
+          <div className="prose-case min-w-0 max-w-[44rem]">
             <Body />
           </div>
         </div>
