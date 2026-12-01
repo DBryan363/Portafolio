@@ -1,47 +1,81 @@
-## Problema de negocio
+## De qué trata este proyecto
 
-Todas las capas posteriores de este portafolio —análisis de retención, modelos de churn, monitoreo— dependen de ponerse de acuerdo primero en los números. El objetivo de este proyecto es una **fuente de verdad única y reproducible** para clientes, productos y transacciones, con KPIs definidos una sola vez en SQL y cubiertos por tests.
+Un banco guarda muchísima información: quién es cada cliente, qué productos tiene contratados y cada pago o compra que hace. Para responder preguntas sencillas como "¿cuántos clientes se están yendo?" o "¿qué canal usa más la gente?", esa información tiene que estar ordenada, y todos los equipos tienen que obtener la misma respuesta.
+
+Este proyecto construye esa base. Crea un dataset de banca realista pero **ficticio**, lo organiza y calcula los indicadores clave que seguiría el negocio. Todo se ejecuta desde código, así que los resultados se pueden reproducir.
 
 <Callout title="Sobre los datos">
-El dataset es **sintético** y se genera por código (`generate_data.py`, semilla fija). No contiene datos personales y lleva una señal de churn plantada a propósito, para que los modelos de los proyectos siguientes se puedan contrastar con una verdad conocida. El esquema está pensado para que un dataset real pueda sustituirlo.
+Los datos son **sintéticos**: los genera un programa, no provienen de un banco real. No contienen datos personales de personas reales. El generador usa una semilla aleatoria fija, así que quien lo ejecute obtiene exactamente el mismo dataset. La estructura está pensada para que un dataset real pueda sustituirlo más adelante.
 </Callout>
 
-## Arquitectura
+## Qué datos contiene
+
+El dataset tiene tres tablas. Cada una describe una parte distinta del banco.
+
+| Tabla | Qué representa una fila | Información principal |
+|---|---|---|
+| **Clientes** | Una persona | Segmento (Masivo, Afluente o Banca privada), edad, ingreso anual, región, fecha de alta y si ha causado baja (churn) |
+| **Cuentas** | Un producto contratado por un cliente | Tipo de producto (cuenta corriente, ahorro, tarjeta de crédito, préstamo personal, hipoteca) y saldo |
+| **Transacciones** | Un movimiento de dinero | Fecha, importe, categoría (supermercado, servicios, viajes, restaurantes, nómina, transferencias, comercio, salud) y canal (sucursal, móvil, web, cajero) |
+
+En cifras: **5.000 clientes**, cada uno con entre 1 y 4 productos, y unas **496.000 transacciones** repartidas entre **2024 y 2025**.
+
+## Cómo se trata el dato
+
+1. **Se genera por código.** Un script en Python crea las tres tablas con una semilla fija, así que el resultado siempre es idéntico.
+2. **Se carga en una base de datos.** Las tablas van a DuckDB, una base de datos pequeña que funciona en un portátil sin necesidad de servidor.
+3. **Se organiza en esquema estrella.** Una tabla central guarda todas las transacciones. Alrededor hay tablas descriptivas pequeñas de clientes, cuentas y fechas. Cada hecho se guarda una sola vez y se reutiliza, igual que una hoja de cálculo bien etiquetada evita copiar la misma información en muchos sitios.
+4. **Los indicadores se definen una sola vez.** Cada cifra de negocio (por ejemplo, la tasa de churn) se escribe como una consulta SQL con nombre. Todo el que la use obtiene la misma definición y el mismo resultado.
+5. **Se comprueba automáticamente.** En cada cambio del código se ejecutan tests que confirman que los datos están completos y son coherentes.
 
 <Pipeline steps={["generate_data.py", "CSV crudo", "DuckDB", "esquema estrella", "kpis.sql", "kpis.json", "este sitio"]} />
 
-- **Tabla de hechos:** `fact_transactions` (una fila por transacción, enlazada a cliente y fecha).
-- **Dimensiones:** `dim_customer` (segmento, rango de edad, región, indicador de churn), `dim_account` (producto, saldo), `dim_date`.
-- **KPIs:** consultas SQL con nombre en `kpis.sql`, ejecutadas por `build_warehouse.py` y exportadas a JSON. El workflow de despliegue las regenera, así que las cifras de esta página siempre coinciden con el código.
+El último paso es lo que estás leyendo: los indicadores se exportan a un archivo que el sitio lee, así que las cifras de esta página siempre coinciden con el código.
 
-## Dashboard
+## Explora los datos
 
-El explorador lee directamente las tablas de KPIs exportadas. Cambia de vista para comparar el churn según el número de productos, según el segmento de cliente y el mix de canales de transacción.
+Usa el explorador de abajo para comparar el churn de tres maneras: según el número de productos contratados, según el segmento de cliente y según el canal usado en las transacciones.
 
-<Figure n={1} caption="Explorador de churn — tablas de KPIs en vivo del pipeline">
+<Figure n={1} caption="Explorador de churn: tablas de indicadores calculadas por el pipeline">
   <ChurnExplorer locale="es" />
 </Figure>
 
-## Hallazgos
+## Qué muestran los datos
 
 <MetricGrid>
-  <Metric label="Churn, 1 producto" value="60,1%" />
-  <Metric label="Churn, 4 productos" value="3,8%" />
-  <Metric label="Participación móvil" value="45,0%" note="de las transacciones" />
-  <Metric label="Segmentos" value="3" note="Mass · Affluent · Private" />
+  <Metric label="Churn, 1 producto" value="60,1%" note="clientes que se fueron" />
+  <Metric label="Churn, 4 productos" value="3,8%" note="clientes que se fueron" />
+  <Metric label="Participación móvil" value="45,0%" note="de todas las transacciones" />
+  <Metric label="Transacciones" value="496.640" note="2024–2025, sintéticas" />
 </MetricGrid>
 
-- El churn cae con fuerza según el número de productos contratados. Como los datos son sintéticos, esta es la **señal plantada** que el warehouse recupera: una comprobación de que el pipeline está bien conectado, no una afirmación sobre un banco real.
-- El churn es parecido entre segmentos (26–29%), así que el segmento por sí solo es una palanca de retención débil en este dataset.
+- **Los clientes con más productos se quedan más.** Quien tiene un solo producto se va en un 60,1% de los casos; quien tiene cuatro, en un 3,8%.
+- **El segmento influye menos.** El churn es parecido en los tres segmentos (entre 26% y 29%), así que el segmento por sí solo es una palanca débil para retener clientes en este dataset.
+- **La app móvil es el canal más usado**, con un 45% de las transacciones, seguida de web (30%), cajero (15%) y sucursal (10%).
+
+<Callout title="Importante">
+El patrón de churn fue **introducido a propósito** al generar los datos: tener pocos productos, poca actividad y mayor edad hace más probable irse. Como conocemos la regla, podemos comprobar si el pipeline y, más adelante, los modelos predictivos la recuperan. Estos hallazgos describen el dataset sintético; no son afirmaciones sobre ningún banco real.
+</Callout>
 
 ## Calidad y reproducibilidad
 
-- Generación determinista (semilla fija): un test comprueba que dos ejecuciones producen datos idénticos.
-- Tests de integridad: sin transacciones huérfanas, una fila por cliente y presencia de las tablas de KPIs esperadas.
-- Un tercer test verifica que la señal plantada está presente, lo que protege la validación de modelos posterior.
-- `ruff` y `pytest` se ejecutan en GitHub Actions en cada push.
+- La generación es determinista: un test comprueba que dos ejecuciones producen datos idénticos.
+- Tests de integridad: no hay transacciones sin cuenta, hay una fila por cliente y están presentes todas las tablas de indicadores esperadas.
+- Un tercer test confirma que el patrón introducido está presente, lo que protege la validación de los modelos posteriores.
+- `ruff` (estilo de código) y `pytest` (tests) se ejecutan automáticamente en GitHub Actions en cada push.
 
 ## Próximos pasos
 
-- El proyecto 02 usa estas tablas para retención por cohortes y diseño de experimentos.
-- El proyecto 03 entrena modelos de churn y se evalúa contra la verdad plantada.
+- El proyecto 02 usa estas tablas para análisis de retención por cohortes y diseño de experimentos.
+- El proyecto 03 entrena modelos de churn y los contrasta con el patrón introducido.
+
+## Glosario
+
+- **Churn (abandono):** un cliente deja el banco o deja de usar sus productos. La *tasa de churn* es la proporción de clientes que se fueron.
+- **Segmento:** grupo de clientes con perfiles parecidos. Aquí: Masivo (el grupo más grande), Afluente (ingresos más altos) y Banca privada (el más pequeño y de mayor ingreso).
+- **KPI (indicador clave de desempeño):** una cifra que el negocio sigue para saber cómo va, como la tasa de churn.
+- **Datos sintéticos:** datos artificiales creados por un programa. Tienen el mismo tipo de estructura que los reales, pero no hay personas reales.
+- **Pipeline:** cadena de pasos automáticos que convierte datos crudos en resultados.
+- **Esquema estrella:** forma de organizar tablas con una tabla central de eventos (aquí, transacciones) rodeada de tablas descriptivas.
+- **DuckDB:** base de datos pequeña y rápida que funciona en local y lee archivos directamente.
+- **Señal introducida:** un patrón puesto a propósito en los datos, para saber cuál es la respuesta correcta al probar un método.

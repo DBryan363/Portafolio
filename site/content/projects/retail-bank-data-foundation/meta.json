@@ -3,12 +3,12 @@
   "index": "01",
   "title": { "en": "Retail Bank Data Foundation", "es": "Base de datos de banca minorista" },
   "summary": {
-    "en": "A reproducible pipeline that generates a retail-bank dataset, models it as a star schema in DuckDB and publishes tested KPIs to this site on every deploy.",
-    "es": "Un pipeline reproducible que genera un dataset de banca minorista, lo modela como esquema estrella en DuckDB y publica KPIs con tests en este sitio en cada despliegue."
+    "en": "A realistic but fictional bank dataset (5,000 customers, ~500k transactions), organised so every key indicator, such as churn, is defined once, tested and shown on this site.",
+    "es": "Un dataset de banca realista pero ficticio (5.000 clientes, unas 500 mil transacciones), organizado para que cada indicador clave, como el churn, se defina una sola vez, se pruebe y se muestre en este sitio."
   },
   "question": {
-    "en": "What does a trustworthy single source of truth for customer, product and transaction KPIs look like?",
-    "es": "¿Cómo es una fuente única y confiable de KPIs de clientes, productos y transacciones?"
+    "en": "How do you organise a bank's customer, product and transaction data so that everyone reports the same numbers?",
+    "es": "¿Cómo se organizan los datos de clientes, productos y transacciones de un banco para que todos reporten las mismas cifras?"
   },
   "specialties": ["bi", "analytics"],
   "tech": ["Python", "DuckDB", "SQL", "pandas", "pytest", "GitHub Actions"],
