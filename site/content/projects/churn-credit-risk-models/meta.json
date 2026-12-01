@@ -1,0 +1,28 @@
+{
+  "order": 3,
+  "index": "03",
+  "title": {
+    "en": "Churn & Credit-Risk Models",
+    "es": "Modelos de churn y riesgo de crédito"
+  },
+  "summary": {
+    "en": "Leakage-safe validation, calibrated probabilities and a decision threshold chosen by business cost.",
+    "es": "Validación sin fuga de datos, probabilidades calibradas y un umbral de decisión elegido según el coste de negocio."
+  },
+  "question": {
+    "en": "Which customers should the bank act on first, given the cost of being wrong?",
+    "es": "¿Sobre qué clientes debería actuar primero el banco, dado el coste de equivocarse?"
+  },
+  "specialties": [
+    "ml"
+  ],
+  "tech": [
+    "Python",
+    "scikit-learn",
+    "XGBoost",
+    "MLflow"
+  ],
+  "status": "planned",
+  "placeholder": true,
+  "featured": true
+}

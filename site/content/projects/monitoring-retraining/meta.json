@@ -1,0 +1,28 @@
+{
+  "order": 6,
+  "index": "06",
+  "title": {
+    "en": "Monitoring & Retraining",
+    "es": "Monitoreo y reentrenamiento"
+  },
+  "summary": {
+    "en": "Data and prediction drift detection, live performance tracking and scheduled retraining for the deployed model.",
+    "es": "Detección de drift en datos y predicciones, seguimiento del rendimiento en vivo y reentrenamiento programado del modelo desplegado."
+  },
+  "question": {
+    "en": "How do we know when the model in production stops being right?",
+    "es": "¿Cómo sabemos cuándo el modelo en producción deja de acertar?"
+  },
+  "specialties": [
+    "mlops"
+  ],
+  "tech": [
+    "Evidently",
+    "Prefect",
+    "Grafana",
+    "Docker"
+  ],
+  "status": "planned",
+  "placeholder": true,
+  "featured": false
+}

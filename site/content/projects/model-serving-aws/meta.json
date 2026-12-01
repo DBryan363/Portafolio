@@ -1,0 +1,28 @@
+{
+  "order": 4,
+  "index": "04",
+  "title": {
+    "en": "Model Serving on AWS",
+    "es": "Despliegue de modelos en AWS"
+  },
+  "summary": {
+    "en": "The churn model packaged as a tested, versioned API with CI/CD, deployed on the AWS free tier.",
+    "es": "El modelo de churn empaquetado como API versionada y con tests, con CI/CD y desplegada en el free tier de AWS."
+  },
+  "question": {
+    "en": "How does a notebook model become a reliable service other systems can call?",
+    "es": "¿Cómo pasa un modelo de notebook a ser un servicio fiable que otros sistemas puedan llamar?"
+  },
+  "specialties": [
+    "ml-eng"
+  ],
+  "tech": [
+    "FastAPI",
+    "Docker",
+    "GitHub Actions",
+    "AWS"
+  ],
+  "status": "planned",
+  "placeholder": true,
+  "featured": false
+}

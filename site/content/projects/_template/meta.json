@@ -1,0 +1,31 @@
+{
+  "order": 99,
+  "index": "07",
+  "title": {
+    "en": "Project title",
+    "es": "Título del proyecto"
+  },
+  "summary": {
+    "en": "One or two sentences for the catalog card.",
+    "es": "Una o dos frases para la tarjeta del catálogo."
+  },
+  "question": {
+    "en": "The business question this project answers?",
+    "es": "¿La pregunta de negocio que responde?"
+  },
+  "specialties": [
+    "ml"
+  ],
+  "tech": [
+    "Python"
+  ],
+  "status": "planned",
+  "placeholder": true,
+  "featured": false,
+  "year": 2026,
+  "metrics": [],
+  "links": {
+    "repo": "",
+    "demo": ""
+  }
+}

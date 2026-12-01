@@ -1,0 +1,47 @@
+## Problema de negocio
+
+Todas las capas posteriores de este portafolio —análisis de retención, modelos de churn, monitoreo— dependen de ponerse de acuerdo primero en los números. El objetivo de este proyecto es una **fuente de verdad única y reproducible** para clientes, productos y transacciones, con KPIs definidos una sola vez en SQL y cubiertos por tests.
+
+<Callout title="Sobre los datos">
+El dataset es **sintético** y se genera por código (`generate_data.py`, semilla fija). No contiene datos personales y lleva una señal de churn plantada a propósito, para que los modelos de los proyectos siguientes se puedan contrastar con una verdad conocida. El esquema está pensado para que un dataset real pueda sustituirlo.
+</Callout>
+
+## Arquitectura
+
+<Pipeline steps={["generate_data.py", "CSV crudo", "DuckDB", "esquema estrella", "kpis.sql", "kpis.json", "este sitio"]} />
+
+- **Tabla de hechos:** `fact_transactions` (una fila por transacción, enlazada a cliente y fecha).
+- **Dimensiones:** `dim_customer` (segmento, rango de edad, región, indicador de churn), `dim_account` (producto, saldo), `dim_date`.
+- **KPIs:** consultas SQL con nombre en `kpis.sql`, ejecutadas por `build_warehouse.py` y exportadas a JSON. El workflow de despliegue las regenera, así que las cifras de esta página siempre coinciden con el código.
+
+## Dashboard
+
+El explorador lee directamente las tablas de KPIs exportadas. Cambia de vista para comparar el churn según el número de productos, según el segmento de cliente y el mix de canales de transacción.
+
+<Figure n={1} caption="Explorador de churn — tablas de KPIs en vivo del pipeline">
+  <ChurnExplorer locale="es" />
+</Figure>
+
+## Hallazgos
+
+<MetricGrid>
+  <Metric label="Churn, 1 producto" value="60,1%" />
+  <Metric label="Churn, 4 productos" value="3,8%" />
+  <Metric label="Participación móvil" value="45,0%" note="de las transacciones" />
+  <Metric label="Segmentos" value="3" note="Mass · Affluent · Private" />
+</MetricGrid>
+
+- El churn cae con fuerza según el número de productos contratados. Como los datos son sintéticos, esta es la **señal plantada** que el warehouse recupera: una comprobación de que el pipeline está bien conectado, no una afirmación sobre un banco real.
+- El churn es parecido entre segmentos (26–29%), así que el segmento por sí solo es una palanca de retención débil en este dataset.
+
+## Calidad y reproducibilidad
+
+- Generación determinista (semilla fija): un test comprueba que dos ejecuciones producen datos idénticos.
+- Tests de integridad: sin transacciones huérfanas, una fila por cliente y presencia de las tablas de KPIs esperadas.
+- Un tercer test verifica que la señal plantada está presente, lo que protege la validación de modelos posterior.
+- `ruff` y `pytest` se ejecutan en GitHub Actions en cada push.
+
+## Próximos pasos
+
+- El proyecto 02 usa estas tablas para retención por cohortes y diseño de experimentos.
+- El proyecto 03 entrena modelos de churn y se evalúa contra la verdad plantada.

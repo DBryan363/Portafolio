@@ -1,0 +1,28 @@
+{
+  "order": 5,
+  "index": "05",
+  "title": {
+    "en": "Banking Policy Assistant",
+    "es": "Asistente de políticas bancarias"
+  },
+  "summary": {
+    "en": "A retrieval-augmented assistant over banking policy documents, with an offline evaluation suite.",
+    "es": "Un asistente con recuperación aumentada (RAG) sobre documentos de políticas bancarias, con un conjunto de evaluación offline."
+  },
+  "question": {
+    "en": "Can staff get accurate, cited answers from policy documents — and how do we measure accuracy?",
+    "es": "¿Puede el personal obtener respuestas precisas y citadas a partir de las políticas, y cómo medimos esa precisión?"
+  },
+  "specialties": [
+    "ai"
+  ],
+  "tech": [
+    "Python",
+    "LLMs",
+    "Embeddings",
+    "Evals"
+  ],
+  "status": "planned",
+  "placeholder": true,
+  "featured": false
+}

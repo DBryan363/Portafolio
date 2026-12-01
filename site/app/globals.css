@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────
+   Identity: research notebook × financial terminal.
+   Warm paper / graphite surfaces, hairline rules, one signal accent. */
+:root {
+  --bg: #f5f4ef;
+  --bg-elev: #fbfaf7;
+  --bg-sunk: #eceae3;
+  --ink: #161513;
+  --ink-2: #4f4d48;
+  --ink-3: #85827a;
+  --line: #e0ddd4;
+  --line-strong: #c9c5ba;
+  --accent: #d1430e;
+  --accent-ink: #ffffff;
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, transparent);
+  --pos: #2b7a57;
+  --chart-1: #d1430e;
+  --chart-2: #2a6f97;
+  --chart-3: #8a7a3a;
+  --chart-4: #6b5b95;
+  --grid-dot: color-mix(in oklab, var(--ink) 11%, transparent);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e0e0d;
+  --bg-elev: #151514;
+  --bg-sunk: #0a0a09;
+  --ink: #edebe5;
+  --ink-2: #aeaba2;
+  --ink-3: #78756d;
+  --line: #262522;
+  --line-strong: #37352f;
+  --accent: #ff6a3d;
+  --accent-ink: #160803;
+  --pos: #5cc196;
+  --chart-1: #ff6a3d;
+  --chart-2: #5aa6d1;
+  --chart-3: #c9b46a;
+  --chart-4: #a593d6;
+  --grid-dot: color-mix(in oklab, var(--ink) 9%, transparent);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunk: var(--bg-sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-pos: var(--pos);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .dot-grid {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .hairline { border-color: var(--line); }
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s var(--ease-out-quart);
+  }
+  .link-u:hover { background-size: 100% 1px; }
+}
+
+/* Scroll reveal (progressive: content is visible without JS). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-out-quart), transform 0.8s var(--ease-out-quart);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes blink { 50% { opacity: 0.25; } }
+.animate-draw { animation: draw 1.8s var(--ease-out-quart) 0.2s forwards; }
+.animate-blink { animation: blink 1.6s steps(2) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .animate-draw { stroke-dashoffset: 0 !important; }
+}
+
+/* ── Long-form case study typography (MDX) ── */
+.prose-case { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.75; }
+.prose-case > * + * { margin-top: 1.15em; }
+.prose-case h2 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.prose-case h3 { color: var(--ink); font-weight: 600; font-size: 1.125rem; margin-top: 2rem; }
+.prose-case strong { color: var(--ink); font-weight: 600; }
+.prose-case a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-case ul { list-style: none; padding: 0; }
+.prose-case ul > li { position: relative; padding-left: 1.4em; margin-top: 0.4em; }
+.prose-case ul > li::before { content: "—"; position: absolute; left: 0; color: var(--ink-3); }
+.prose-case ol { list-style: decimal-leading-zero; padding-left: 2.2em; }
+.prose-case ol > li::marker { font-family: var(--font-mono); color: var(--ink-3); font-size: 0.85em; }
+/* Components inside prose opt out of list styling. */
+.prose-case .not-prose ul, .prose-case .not-prose ol, .prose-case ol.not-prose, .prose-case ul.not-prose { list-style: none; padding-left: 0; }
+.prose-case .not-prose li, .prose-case .not-prose > li { padding-left: 0; margin-top: 0; }
+.prose-case .not-prose li::before, .prose-case .not-prose > li::before { content: none; }
+.prose-case code {
+  font-family: var(--font-mono); font-size: 0.85em; color: var(--ink);
+  background: var(--bg-sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0.1em 0.35em;
+}
+.prose-case pre {
+  font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6; overflow-x: auto;
+  background: var(--bg-sunk); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem;
+}
+.prose-case pre code { background: none; border: 0; padding: 0; }
+.prose-case table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose-case th { text-align: left; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.prose-case th, .prose-case td { border-bottom: 1px solid var(--line); padding: 0.6rem 1rem 0.6rem 0; }
+.prose-case td { color: var(--ink); }

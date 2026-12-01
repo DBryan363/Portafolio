@@ -1,0 +1,29 @@
+{
+  "order": 2,
+  "index": "02",
+  "title": {
+    "en": "Customer Retention Analytics",
+    "es": "Analítica de retención de clientes"
+  },
+  "summary": {
+    "en": "Cohort retention curves, an A/B test design for a cross-sell campaign, and recommendations sized in revenue.",
+    "es": "Curvas de retención por cohortes, diseño de un A/B test para una campaña de venta cruzada y recomendaciones dimensionadas en ingresos."
+  },
+  "question": {
+    "en": "Which retention actions are worth their cost, and how would we prove it?",
+    "es": "¿Qué acciones de retención compensan su coste y cómo lo demostraríamos?"
+  },
+  "specialties": [
+    "analytics",
+    "bi"
+  ],
+  "tech": [
+    "SQL",
+    "Python",
+    "pandas",
+    "Statistics"
+  ],
+  "status": "in-progress",
+  "placeholder": true,
+  "featured": true
+}

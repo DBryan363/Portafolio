@@ -16,9 +16,9 @@ End-to-end portfolio built around **one retail-banking case**: BI → business a
 python -m venv .venv && . .venv/bin/activate
 pip install -r projects/01-data-bi/requirements.txt
 python projects/01-data-bi/src/generate_data.py
-python projects/01-data-bi/src/build_warehouse.py   # also writes web/data/kpis.json
+python projects/01-data-bi/src/build_warehouse.py   # also writes site/data/kpis.json
 pytest projects/01-data-bi -q
-python -m http.server -d web 8000                   # open http://localhost:8000
+cd site && npm install && npm run dev              # open http://localhost:3000
 ```
 
 ## Principles

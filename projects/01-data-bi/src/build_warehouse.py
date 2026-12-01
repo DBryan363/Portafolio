@@ -30,7 +30,7 @@ def run_kpis(con: duckdb.DuckDBPyConnection) -> dict[str, list[dict]]:
 if __name__ == "__main__":
     con = build(db_path=ROOT / "data" / "bank.duckdb")
     kpis = run_kpis(con)
-    dest = ROOT.parents[1] / "web" / "data" / "kpis.json"
+    dest = ROOT.parents[1] / "site" / "data" / "kpis.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(kpis, indent=2, default=str))
     print(f"wrote {dest} ({len(kpis)} KPI tables)")
